@@ -7,8 +7,10 @@
   "scripts": {
     "start": "electron .",
     "dev": "npx electron .",
-    "build": "electron-builder --win nsis",
+    "build": "electron-builder",
+    "release": "electron-builder --publish always",
     "release:win": "electron-builder --win nsis --publish always",
+    "release:linux": "electron-builder --linux --publish always",
     "dist": "npm run dist:clean && electron-builder --win nsis appx --linux deb AppImage",
     "dist:clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\"",
     "dist:win": "npm run dist:clean && electron-builder --win nsis appx",
