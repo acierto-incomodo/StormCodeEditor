@@ -1,4 +1,4 @@
-name: MultiAI - Publish Release
+name: StormStoreEditor - Publish Release
 
 on:
   push:
@@ -39,7 +39,7 @@ jobs:
       - name: Upload Windows files
         uses: actions/upload-artifact@v4
         with:
-          name: MultiAI-Windows
+          name: StormStoreEditor-Windows
           path: dist/*
           if-no-files-found: error
 
@@ -76,7 +76,7 @@ jobs:
       - name: Upload Linux files
         uses: actions/upload-artifact@v4
         with:
-          name: MultiAI-Linux
+          name: StormStoreEditor-Linux
           path: dist/*
           if-no-files-found: error
 
@@ -102,21 +102,14 @@ jobs:
       - name: Download Windows builds
         uses: actions/download-artifact@v4
         with:
-          name: MultiAI-Windows
+          name: StormStoreEditor-Windows
           path: release/windows
 
       - name: Download Linux builds
         uses: actions/download-artifact@v4
         with:
-          name: MultiAI-Linux
+          name: StormStoreEditor-Linux
           path: release/linux
-
-      - name: Prepare release files
-        run: |
-          mkdir -p release/fotos
-          cp fotos/foto*.png release/fotos/
-
-          cp README.md release/README.md
 
       - name: Read package version
         id: version
@@ -130,11 +123,9 @@ jobs:
         with:
           tag_name: ${{ steps.version.outputs.tag }}
           name: ${{ steps.version.outputs.tag }}
-          body_path: README.md
           files: |
             release/windows/*
             release/linux/*
-            release/fotos/*
           draft: false
           prerelease: false
         env:

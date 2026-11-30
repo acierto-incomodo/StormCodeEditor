@@ -1,4 +1,4 @@
-name: MultiAI - Build
+name: StormStoreEditor - Build
 
 on:
   push:
@@ -39,7 +39,7 @@ jobs:
       - name: Upload Windows artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: MultiAI-Windows
+          name: StormStoreEditor-Windows
           path: dist/*
           if-no-files-found: error
           retention-days: 14
@@ -81,7 +81,7 @@ jobs:
       - name: Upload Linux artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: MultiAI-Linux
+          name: StormStoreEditor-Linux
           path: dist/*
           if-no-files-found: error
           retention-days: 14

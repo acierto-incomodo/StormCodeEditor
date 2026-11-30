@@ -1,4 +1,4 @@
-name: MultiAI - Automatic Version Tag
+name: StormStoreEditor - Automatic Version Tag
 
 on:
   push:
